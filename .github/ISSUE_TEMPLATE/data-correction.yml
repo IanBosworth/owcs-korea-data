@@ -1,0 +1,72 @@
+name: Data correction
+description: Report a possible error in a published OWCS Korea data release.
+title: "[Data correction]: "
+labels:
+  - data-correction
+body:
+  - type: input
+    id: release
+    attributes:
+      label: Release version
+      description: The version shown on the site or in the download manifest.
+      placeholder: "2026.07.30"
+    validations:
+      required: true
+  - type: input
+    id: match
+    attributes:
+      label: Match
+      description: Teams, date, and match ID or URL when available.
+    validations:
+      required: true
+  - type: input
+    id: map
+    attributes:
+      label: Map
+      description: Map name, map number, and map ID when available.
+    validations:
+      required: true
+  - type: dropdown
+    id: correction_type
+    attributes:
+      label: What appears incorrect?
+      options:
+        - Hero usage or timing
+        - Hero ban
+        - Team or side mapping
+        - Map result or metadata
+        - Patch or stage
+        - Download or checksum
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Current published value
+      description: Quote the value or row exactly and include the filtered URL.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected correction
+      description: Explain the proposed correction and why.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Provide source URLs and timestamps. Do not upload copyrighted VOD footage.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmation
+      options:
+        - label: I checked that this report refers to the stated release version.
+          required: true
+        - label: I did not include private information or redistribute VOD footage.
+          required: true
